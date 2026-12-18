@@ -9,13 +9,19 @@ const projectImageSets = {}
 Promise.all([
   fetch('data/images.json').then(res => res.json()),
   fetch('data/mfirits.json').then(res => res.json()),
-  fetch('data/filmcollagen.json').then(res => res.json())
-]).then(([gallery, mfirits, filmcollagen]) => {
+  fetch('data/filmcollagen.json').then(res => res.json()),
+  fetch('data/pizzipizzi.json').then(res => res.json()),
+  fetch('data/exquisitecorpse.json').then(res => res.json())
+]).then(([gallery, mfirits, filmcollagen, pizzipizzi, exquisitecorpse]) => {
   galleryImages = gallery
   mfiritsImages = mfirits
   filmcollagenImages = filmcollagen
+  pizzipizziImages = pizzipizzi
+  exquisitecorpseImages = exquisitecorpse
   projectImageSets['mfirits'] = mfiritsImages
   projectImageSets['filmcollagen'] = filmcollagenImages
+  projectImageSets['pizzipizzi'] = pizzipizziImages
+  projectImageSets['exquisitecorpse'] = exquisitecorpseImages
   images = galleryImages
   showImage(currentIndex)
 })
